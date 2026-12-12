@@ -1,71 +1,83 @@
 /**
- * GlobalStyle
+ * GlobalStyles
  *
- * Plain CSS reset and base styles, rendered once as a <style> element.
+ * CSS reset, base styles and the design tokens (src/theme/tokens.ts) exposed
+ * as CSS custom properties, rendered once as a <style> element.
  */
-import {colors, fontFamily} from './theme/tokens';
+import {themeCssVariables} from './theme/cssVariables';
 
 const css = `
-  html, body, div, span, applet, object, iframe,
-   h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-   a, abbr, acronym, address, big, cite, code,
-   del, dfn, em, img, ins, kbd, q, s, samp,
-   small, strike, strong, sub, sup, tt, var,
-   b, u, i, center,
-   dl, dt, dd, ol, ul, li,
-   fieldset, form, label, legend,
-   table, caption, tbody, tfoot, thead, tr, th, td,
-   article, aside, canvas, details, embed,
-   figure, figcaption, footer, header, hgroup,
-   menu, nav, output, ruby, section, summary,
-   time, mark, audio, video {
-     margin: 0;
-     padding: 0;
-     border: 0;
-     font-size: 100%;
-     font: inherit;
-     vertical-align: baseline;
-     background-color: ${colors.fill.gray};
-     color: ${colors.text.primary};
-   }
-   html, body, #root{
-    height: 100%;
+  :root {
+    ${themeCssVariables.join('\n    ')}
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow-card: 0 1px 2px rgba(0, 17, 65, 0.05);
+    --shadow-popover: 0 4px 16px rgba(0, 17, 65, 0.18);
+    --focus-ring: 0 0 0 3px rgba(15, 98, 254, 0.35);
   }
 
-   a {
-     text-decoration: none;
-   }
-   /* HTML5 display-role reset for older browsers */
-   article, aside, details, figcaption, figure,
-   footer, header, hgroup, menu, nav, section {
-     display: block;
-   }
-   ol, ul {
-     list-style: none;
-   }
-   blockquote, q {
-     quotes: none;
-   }
-   blockquote:before, blockquote:after,
-   q:before, q:after {
-     content: '';
-     content: none;
-   }
-   table {
-     border-collapse: collapse;
-     border-spacing: 0;
-   }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-   body {
-     line-height: 1;
-     margin: 0;
-     padding: 0;
-     font-family: ${fontFamily};
-     font-size: 16px;
-     height: 100%;
-   }
- `;
+  html, body, div, span, h1, h2, h3, h4, h5, h6, p, pre, a, img, ol, ul, li,
+  form, label, fieldset, legend, article, aside, footer, header, main, nav, section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    vertical-align: baseline;
+  }
 
-export default function GlobalStyle() {
+  ol, ul {
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  html, body, #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--colors-fill-gray);
+    color: var(--colors-text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-sizes-text-base);
+    font-weight: var(--font-weights-text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+`;
+
+export default function GlobalStyles() {
   return <style>{css}</style>;
 }
