@@ -5,19 +5,13 @@ A full-stack todo app, built as a solution to the
 
 ![Zentask](./src/assets/readme/banner.png)
 
-## Before you submit
-
-Make sure every box ticks — on a clean machine, not just yours:
+## Submission checklist
 
 - [x] `docker compose up` starts your backend — PHP or Node — together with its database
 - [x] `npm install`, then `npm start` runs the frontend (on `http://localhost:5173`) against it
 - [x] All tests pass: `npm test`
 - [x] Lint, formatting and types are clean: `npm run lint && npm run format:check && npm run typecheck`
 - [x] Your README explains the setup and where the OpenAPI schema lives
-
-Feel free to update the README with any notes, feedback or comments.
-
-**That's it! Good luck!**
 
 ---
 
