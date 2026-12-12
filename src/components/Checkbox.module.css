@@ -1,0 +1,60 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  font-size: var(--font-sizes-text-small);
+  font-weight: var(--font-weights-text-alternative);
+  cursor: pointer;
+}
+
+/* The real checkbox stays in the page for keyboard and screen readers. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: progress;
+}
+
+.box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--colors-border-gray);
+  border-radius: 50%;
+  background: var(--colors-fill-white);
+  color: var(--colors-text-white);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.box svg {
+  visibility: hidden;
+}
+
+.input:checked + .box {
+  background: var(--colors-fill-brand);
+  border-color: var(--colors-fill-brand);
+}
+
+.input:checked + .box svg {
+  visibility: visible;
+}
+
+.input:hover:not(:checked) + .box {
+  border-color: var(--colors-border-brand);
+}
+
+.input:focus-visible + .box {
+  box-shadow: var(--focus-ring);
+}

@@ -1,0 +1,83 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radii-button);
+  padding: 10px 20px;
+  font-size: var(--font-sizes-text-small);
+  font-weight: var(--font-weights-text-alternative);
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.primary {
+  background: var(--colors-fill-brand);
+  color: var(--colors-text-white);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--colors-fill-brand-hover);
+}
+
+.ghost {
+  background: var(--colors-fill-gray);
+  color: var(--colors-text-primary);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--colors-fill-gray-hover);
+}
+
+.danger {
+  background: var(--colors-fill-gray);
+  color: var(--colors-text-danger);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--colors-fill-gray-hover);
+}
+
+.block {
+  width: 100%;
+}
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--colors-text-secondary);
+}
+
+.iconButton:hover {
+  background: var(--colors-fill-gray);
+}
+
+.iconButton.filled {
+  background: var(--colors-fill-gray);
+  color: var(--colors-text-primary);
+}
+
+.iconButton.filled:hover {
+  background: var(--colors-fill-gray-hover);
+}
+
+@media (max-width: 480px) {
+  .button.responsive {
+    width: 100%;
+  }
+}

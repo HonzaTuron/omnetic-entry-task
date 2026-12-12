@@ -1,0 +1,40 @@
+.root {
+  position: relative;
+  flex: none;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: 170px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--colors-fill-white);
+  box-shadow: var(--shadow-popover);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: var(--font-sizes-text-small);
+  white-space: nowrap;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--colors-fill-gray);
+  box-shadow: none;
+}
+
+.danger {
+  color: var(--colors-text-danger);
+}

@@ -1,0 +1,81 @@
+.field {
+  margin-bottom: 16px;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.required {
+  color: var(--colors-text-danger);
+  margin-right: 4px;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--colors-border-gray);
+  border-radius: 4px;
+  background: var(--colors-fill-white);
+  transition: border-color 0.15s;
+}
+
+.control:focus-within {
+  border-color: var(--colors-border-brand);
+  box-shadow: var(--focus-ring);
+}
+
+.invalid .control {
+  border-color: var(--colors-border-danger);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 10px 12px;
+  font-size: var(--font-sizes-text-small);
+  color: var(--colors-text-primary);
+}
+
+.input:focus-visible {
+  box-shadow: none;
+}
+
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.hint,
+.error {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.hint {
+  color: var(--colors-text-tertiary);
+}
+
+.error {
+  color: var(--colors-text-danger);
+}
+
+.adornment {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0 12px;
+  align-self: stretch;
+  color: var(--colors-text-primary);
+}
+
+.adornment:focus-visible {
+  box-shadow: none;
+  color: var(--colors-text-tertiary);
+}
