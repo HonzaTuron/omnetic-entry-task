@@ -1,0 +1,28 @@
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radii-button);
+  background: none;
+  padding: 4px 8px 4px 4px;
+  font-size: var(--font-sizes-text-small);
+  font-weight: var(--font-weights-text-alternative);
+}
+
+.user:hover {
+  background: var(--colors-fill-gray-hover);
+}
