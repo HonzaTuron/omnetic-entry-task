@@ -80,15 +80,36 @@ Feel free to update the README with any notes, feedback or comments.
 
 ### Running it
 
+**Everything at once** (needs Docker and Node 22+):
+
 ```bash
-docker compose up        # PostgreSQL + backend API on http://localhost:3000/api
 npm install
-npm start                # frontend on http://localhost:5173
+npm run dev              # database + backend in the background, then the frontend
+npm run dev:down         # stop the database and backend
 ```
 
-Or in one step: `npm install && npm run dev` starts the database and backend in
-the background (rebuilding the image if needed), waits for them, then runs the
-frontend. `npm run dev:down` stops the containers.
+**Backend only**, API on http://localhost:3000/api:
+
+```bash
+docker compose up        # PostgreSQL + backend
+```
+
+**Frontend only**, on http://localhost:5173 (needs the backend running):
+
+```bash
+npm install
+npm start
+```
+
+**Backend with live reload**, outside Docker (only the database runs in it):
+
+```bash
+docker compose stop backend    # free port 3000 if the container is running
+docker compose up -d --wait db
+cd backend
+npm install
+npm run start:dev
+```
 
 The Vite dev server proxies `/api` to `http://localhost:3000`, so the frontend and
 the API share one origin: the session cookie works without any CORS setup.
