@@ -1,0 +1,29 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.greeting {
+  font-size: var(--font-sizes-heading-3);
+  font-weight: var(--font-weights-heading-1);
+  overflow-wrap: anywhere;
+}
+
+.date {
+  font-size: var(--font-sizes-text-small);
+  color: var(--colors-text-tertiary);
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.sectionTitle {
+  font-size: var(--font-sizes-text-small);
+  font-weight: var(--font-weights-heading-2);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--colors-fill-gray-hover);
+}
