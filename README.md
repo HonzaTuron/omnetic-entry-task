@@ -86,6 +86,10 @@ npm install
 npm start                # frontend on http://localhost:5173
 ```
 
+Or in one step: `npm install && npm run dev` starts the database and backend in
+the background (rebuilding the image if needed), waits for them, then runs the
+frontend. `npm run dev:down` stops the containers.
+
 The Vite dev server proxies `/api` to `http://localhost:3000`, so the frontend and
 the API share one origin: the session cookie works without any CORS setup.
 Ports can be changed with `BACKEND_PORT` and `POSTGRES_PORT`, and the todo key
