@@ -18,7 +18,15 @@ const POOL = Symbol('PG_POOL');
     {
       provide: POOL,
       inject: [APP_CONFIG],
-      useFactory: (config: AppConfig) => new pg.Pool({connectionString: config.databaseUrl}),
+      useFactory: (config: AppConfig) => {
+        const pool = new pg.Pool({connectionString: config.databaseUrl});
+        // An idle connection can drop (e.g. PostgreSQL restarts). The pool replaces it
+        // on the next query, but without a listener the event would crash the process.
+        pool.on('error', (error) =>
+          new Logger('Database').error(`Idle connection lost: ${error.message}`)
+        );
+        return pool;
+      },
     },
     {
       provide: DB,
