@@ -1,7 +1,7 @@
 # Zentask
 
 A full-stack todo app, built as a solution to the
-[Omnetic entry task](https://github.com/Omnetic/entry-task#readme) ("the brief" below).
+[Omnetic entry task](https://github.com/Omnetic/entry-task#readme).
 
 ![Zentask](./src/assets/readme/banner.png)
 
@@ -58,9 +58,20 @@ npm run start:dev
 
 The Vite dev server proxies `/api` to `http://localhost:3000`, so the frontend and
 the API share one origin: the session cookie works without any CORS setup.
-Ports can be changed with `BACKEND_PORT` and `POSTGRES_PORT`, and the todo key
-format with `TODO_KEY_PREFIX` (default `ZEN`) and `TODO_KEY_DIGITS` (default `5`),
-e.g. `TODO_KEY_PREFIX=ABC docker compose up`.
+Settings are environment variables, set in the shell or in a `.env` file in the
+repository root:
+
+| Variable          | Default | What it changes                                    |
+| ----------------- | ------- | -------------------------------------------------- |
+| `BACKEND_PORT`    | `3000`  | Port of the backend; the frontend proxy follows it |
+| `POSTGRES_PORT`   | `5432`  | Port of the database on your machine               |
+| `TODO_KEY_PREFIX` | `ZEN`   | Letters in front of every todo key                 |
+| `TODO_KEY_DIGITS` | `5`     | Minimum number of digits in a todo key             |
+
+For example, if port 3000 is taken: `BACKEND_PORT=3001 npm run dev`. When starting
+the two parts separately, give both commands the same `BACKEND_PORT`.
+`npm run start:dev` runs outside Docker and takes its port from `PORT` instead:
+`PORT=3001 npm run start:dev`, with `BACKEND_PORT=3001 npm start` for the frontend.
 
 ### OpenAPI schema
 
