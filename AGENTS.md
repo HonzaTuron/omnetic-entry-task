@@ -13,7 +13,7 @@ Hiring entry task: candidates build a full-stack todo app ("Zentask"). This repo
 - `docker-compose.yml` - starts PostgreSQL and the backend (`docker compose up`)
 - `src/theme/tokens.ts` - design tokens (colors, typography)
 - `prototype/index.html` - clickable prototype with mocked data; the target UI
-- `README.md` - the assignment brief and submission checklist
+- `README.md` - submission checklist, setup and technical decisions (the original brief: https://github.com/Omnetic/entry-task#readme)
 
 ## Commands
 
