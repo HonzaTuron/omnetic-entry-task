@@ -73,3 +73,100 @@ Make sure every box ticks — on a clean machine, not just yours:
 Feel free to update the README with any notes, feedback or comments.
 
 **That's it! Good luck!**
+
+---
+
+## Solution notes
+
+### Running it
+
+```bash
+docker compose up        # PostgreSQL + backend API on http://localhost:3000/api
+npm install
+npm start                # frontend on http://localhost:5173
+```
+
+The Vite dev server proxies `/api` to `http://localhost:3000`, so the frontend and
+the API share one origin: the session cookie works without any CORS setup.
+Ports can be changed with `BACKEND_PORT` and `POSTGRES_PORT`, and the todo key
+format with `TODO_KEY_PREFIX` (default `ZEN`) and `TODO_KEY_DIGITS` (default `5`),
+e.g. `TODO_KEY_PREFIX=ABC docker compose up`.
+
+### OpenAPI schema
+
+- **Static file:** [`backend/openapi.json`](./backend/openapi.json), generated from
+  the code with `npm run openapi` in `backend/`
+- **Swagger UI:** http://localhost:3000/api/docs (while `docker compose up` is running)
+- **Live JSON / YAML:** http://localhost:3000/api/docs/openapi.json, `/api/docs/openapi.yaml`
+
+| Method | Path                 | Description                                            |
+| ------ | -------------------- | ------------------------------------------------------ |
+| POST   | `/api/auth/register` | Create an account and log in (sets the session cookie) |
+| POST   | `/api/auth/login`    | Log in (sets the session cookie)                       |
+| POST   | `/api/auth/logout`   | End the session, clear the cookie                      |
+| GET    | `/api/auth/me`       | The logged-in user (401 when there is no session)      |
+| GET    | `/api/todos`         | All todos of the logged-in user                        |
+| POST   | `/api/todos`         | Create a todo; the server assigns the key              |
+| GET    | `/api/todos/{key}`   | One todo, e.g. `/api/todos/ZEN00001`                   |
+| PATCH  | `/api/todos/{key}`   | Edit title/description, or set `completed` true/false  |
+| DELETE | `/api/todos/{key}`   | Delete a todo                                          |
+| GET    | `/api/health`        | Health check (used by Docker)                          |
+
+### Backend
+
+Node.js instead of PHP: [NestJS 12](https://nestjs.com) (TypeScript, ESM) on
+PostgreSQL 17, with [Drizzle ORM](https://orm.drizzle.team) for typed SQL and
+migrations. The code lives in [`backend/`](./backend).
+
+- **Why NestJS:** modules, dependency injection, guards and DTO validation are
+  close to Symfony's structure, and `@nestjs/swagger` builds the OpenAPI schema
+  from the same DTO classes that validate requests, so docs and validation
+  cannot drift apart.
+- **Why PostgreSQL + Drizzle:** relational data with real constraints (unique
+  keys per user, foreign keys with cascade), transactions and row locks for key
+  generation. Drizzle stays close to SQL, so every query is easy to read and
+  defend. Migrations are plain SQL in `backend/drizzle/` and run on startup.
+- **Auth:** server-side sessions. Login sets an `HttpOnly`, `SameSite=Lax`
+  cookie holding a random 256-bit token. The database stores only its SHA-256,
+  so logout or a deleted account ends the session immediately. Passwords are
+  hashed with scrypt (Node's built-in crypto). An unknown username and a wrong
+  password get the same answer in the same time.
+- **CSRF:** `SameSite=Lax`, plus Nest's built-in CSRF protection, which rejects
+  state-changing requests that the browser marks as cross-site
+  (`Sec-Fetch-Site` / `Origin`).
+- **Ownership:** every todo query is filtered by the logged-in user's id.
+  Another user's todo answers 404, so its existence is not revealed.
+- **Todo keys** (`backend/src/todos/todos.service.ts`): every user row has a
+  `todo_counter`. Creating a todo runs
+  `UPDATE users SET todo_counter = todo_counter + 1 … RETURNING` and the
+  `INSERT` in one transaction. The update locks that user's row, so concurrent
+  creates queue up and each one gets its own number. Other users are not
+  blocked. The counter never goes down, so a deleted todo's key is never reused.
+  A unique index on `(user_id, key)` is a safety net. The digit count is a
+  minimum width: number 100000 with 5 digits becomes `ZEN100000`, not an error.
+
+Backend checks (run inside `backend/`, after `npm install`):
+
+```bash
+npm run typecheck
+npm test            # unit tests (Vitest)
+npm run test:e2e    # e2e against the docker compose database: auth, CRUD,
+                    # isolation, 25 concurrent creates
+```
+
+The root `npm run lint` and `npm run format:check` cover `backend/` as well.
+
+### Notes on the brief
+
+- **Chakra UI contradiction.** The design hand-off comment in
+  `prototype/index.html` says to build the UI with Chakra UI ("Please build the
+  UI with Chakra UI rather than plain CSS or another UI library"). It also
+  claims that `src/theme/tokens.ts` was "authored for Chakra's theme system".
+  This contradicts the brief, which says to wire the tokens into "any styling
+  solution you like", and `tokens.ts` itself, which describes the tokens as
+  "framework-free". I followed the README, since it is the assignment brief.
+  The prototype comment reads like a design-team preference, not a
+  requirement.
+- **PHP vs. Node.** The brief strongly advises PHP and accepts Node/TypeScript.
+  I chose NestJS because it is the stack I can defend best when extending the
+  project live.

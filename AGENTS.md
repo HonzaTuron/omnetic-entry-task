@@ -9,6 +9,8 @@ Hiring entry task: candidates build a full-stack todo app ("Zentask"). This repo
 ## Structure
 
 - `src/` - React + TypeScript frontend source
+- `backend/` - REST API: NestJS 12 (ESM) + PostgreSQL + Drizzle ORM, Vitest tests; `backend/openapi.json` is the generated OpenAPI schema
+- `docker-compose.yml` - starts PostgreSQL and the backend (`docker compose up`)
 - `src/theme/tokens.ts` - design tokens (colors, typography)
 - `prototype/index.html` - clickable prototype with mocked data; the target UI
 - `README.md` - the assignment brief and submission checklist
@@ -22,6 +24,8 @@ Hiring entry task: candidates build a full-stack todo app ("Zentask"). This repo
 - `npm run eslint` - lint (auto-fixes)
 - `npm run prettify` - format with Prettier (writes files)
 - `npm run typecheck` - TypeScript check, no emit
+
+Backend (inside `backend/`): `npm run start:dev`, `npm run typecheck`, `npm test` (unit), `npm run test:e2e` (needs the compose database), `npm run db:generate` (new migration after a schema change), `npm run openapi` (regenerate `openapi.json` after an API change).
 
 Code must pass eslint, prettier and typecheck:
 `npm run lint && npm run format:check && npm run typecheck && npm test`
