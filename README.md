@@ -156,6 +156,35 @@ npm run test:e2e    # e2e against the docker compose database: auth, CRUD,
 
 The root `npm run lint` and `npm run format:check` cover `backend/` as well.
 
+### Frontend
+
+React 19 + TypeScript in [`src/`](./src), matching `prototype/index.html`:
+login and register, the task list (To-do / Completed, empty state), quick
+actions (complete/incomplete, edit, delete), the task detail, and the
+new/edit form.
+
+- **Routing:** React Router. `/login`, `/register`, `/`, `/todos/new`,
+  `/todos/:key`, `/todos/:key/edit`. Route guards send guests to the login
+  page and back to where they were going after login.
+- **Stateful fetching:** TanStack Query handles loading, error and success
+  states, caching and refetching. Completing and deleting tasks are optimistic:
+  the change shows at once and is rolled back if the server refuses it.
+- **Error handling:** load errors show an alert with "Try again". Form errors
+  appear in the form. Failed quick actions show a toast. A 401 from any request
+  means the session ended and leads to the login page. A failed background
+  refresh keeps the last known data on screen.
+- **Component system** (`src/components/`): Button / ButtonLink / IconButton,
+  Checkbox (a native input, round like in the prototype), Card, TextField,
+  PasswordField, Menu (WAI-ARIA menu button: arrow keys, Escape), Alert,
+  Spinner / LoadingState, Toast, EmptyState, Avatar, Icon, Logo.
+- **Styling:** CSS Modules. `src/theme/tokens.ts` is turned into CSS custom
+  properties (`--colors-fill-brand`, …) by a small tested utility, so the
+  tokens stay the single source of truth with no styling library.
+- **i18n:** every UI string is in `src/i18n/en.json`.
+- **Tests (Jest + Testing Library):** utilities (token → CSS variables, error
+  messages, form validation, task partitioning, formatting) and page tests
+  against a mocked API: login, list, quick actions, rollback, detail.
+
 ### Notes on the brief
 
 - **Chakra UI contradiction.** The design hand-off comment in

@@ -8,7 +8,7 @@ Hiring entry task: candidates build a full-stack todo app ("Zentask"). This repo
 
 ## Structure
 
-- `src/` - React + TypeScript frontend source
+- `src/` - React + TypeScript frontend: `api/` (fetch client, TanStack Query hooks), `components/` (UI building blocks, CSS Modules), `pages/`, `layouts/`, `routes/` (auth guards), `utils/` (tested helpers), `test/` (render + API mock helpers for Jest)
 - `backend/` - REST API: NestJS 12 (ESM) + PostgreSQL + Drizzle ORM, Vitest tests; `backend/openapi.json` is the generated OpenAPI schema
 - `docker-compose.yml` - starts PostgreSQL and the backend (`docker compose up`)
 - `src/theme/tokens.ts` - design tokens (colors, typography)
