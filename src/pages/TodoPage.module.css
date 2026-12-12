@@ -1,0 +1,54 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: var(--font-sizes-heading-3);
+  font-weight: var(--font-weights-heading-1);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.key {
+  flex: none;
+  font: 11px var(--font-mono);
+  color: var(--colors-text-tertiary);
+}
+
+.description {
+  font-size: var(--font-sizes-text-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 24px;
+}
+
+.muted {
+  color: var(--colors-text-tertiary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.alert {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+  .formActions {
+    flex-direction: column-reverse;
+  }
+}
